@@ -20,7 +20,7 @@ import json as _json
 import logging
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from config.config_loader import load_bot_config
@@ -58,12 +58,15 @@ def _validate_deal_id(deal_id: str) -> None:
 @limiter.limit("60/minute")
 async def api_db_deals(
     request: Request,
-    bot_slug: Optional[str] = None,
-    status: Optional[str] = None,
-    limit: int = 100,
+    bot_slug: Optional[str] = Query(
+        None, min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_\-]+$",
+    ),
+    status: Optional[str] = Query(None, min_length=1, max_length=32),
+    limit: int = Query(100, ge=1, le=1000),
     user: User = Depends(_request_user),
 ):
-    limit = max(1, min(1000, int(limit)))
+    # AZ-005 follow-up: ``limit`` bounds now enforced by Query(ge=1, le=1000),
+    # so the former manual ``max(1, min(1000, int(limit)))`` clamp is redundant.
     uid = user.id
 
     def _query():
@@ -99,7 +102,9 @@ async def api_db_deal_orders(
 @limiter.limit("60/minute")
 async def api_db_stats(
     request: Request,
-    bot_slug: Optional[str] = None,
+    bot_slug: Optional[str] = Query(
+        None, min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_\-]+$",
+    ),
     user: User = Depends(_request_user),
 ):
     return await asyncio.to_thread(deal_store.compute_stats, user.id, bot_slug)
@@ -535,8 +540,10 @@ async def api_db_annotations_create(
 @limiter.limit("60/minute")
 async def api_db_annotations_list(
     request: Request,
-    bot_slug: str,
-    timeframe: Optional[str] = None,
+    bot_slug: str = Query(
+        ..., min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_\-]+$",
+    ),
+    timeframe: Optional[str] = Query(None, min_length=1, max_length=8),
     user: User = Depends(_request_user),
 ):
     return await asyncio.to_thread(
@@ -548,8 +555,10 @@ async def api_db_annotations_list(
 @limiter.limit("10/minute")
 async def api_db_annotations_delete_all(
     request: Request,
-    bot_slug: str,
-    timeframe: Optional[str] = None,
+    bot_slug: str = Query(
+        ..., min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_\-]+$",
+    ),
+    timeframe: Optional[str] = Query(None, min_length=1, max_length=8),
     actor: str = Depends(_request_actor),
     user: User = Depends(_request_user),
 ):
