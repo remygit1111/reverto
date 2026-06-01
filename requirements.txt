@@ -244,9 +244,9 @@ bleach==6.3.0 \
     --hash=sha256:6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22 \
     --hash=sha256:fe10ec77c93ddf3d13a73b035abaac7a9f5e436513864ccdad516693213c65d6
     # via -r requirements.in
-ccxt==4.5.54 \
-    --hash=sha256:8adb0262e208f250e81e272f725049d417d465cd6c3dbf7cad870468705d92f9 \
-    --hash=sha256:a2cc061a4099856c41745fd68d4422a5c58bfea6f4c28083eab78cf6d1a14a76
+ccxt==4.5.56 \
+    --hash=sha256:062f8ab649a2f639c36be5bc680d9ee6b8dac98396321fd9f2d9cc6a114fcf1b \
+    --hash=sha256:1c6dc6a6f7a7f98d4db40c904f9c2f656e4a6c0dba287faf9469c98f17238b9d
     # via -r requirements.in
 certifi==2026.2.25 \
     --hash=sha256:027692e4402ad994f1c42e52a4997a9763c646b73e4096e4d5d6db8af1d6f0fa \
